@@ -123,10 +123,6 @@ body.content-active #main{display:flex;animation:fadeInMain 2s both .2s}
 .in-view .orn path,.orn.in-view path{stroke-dashoffset:0}
 .in-view .orn .dm,.orn.in-view .dm{opacity:1}
 
-/* botanical deco */
-.deco{position:absolute;width:140px;opacity:.38;pointer-events:none;z-index:0;transform-origin:50% 100%;animation:sway 9s ease-in-out infinite}
-@keyframes sway{0%,100%{transform:rotate(calc(var(--r) - 3deg))}50%{transform:rotate(calc(var(--r) + 3deg))}}
-
 /* twinkles */
 .tw{position:absolute;width:var(--s,16px);height:var(--s,16px);fill:var(--gold-light);pointer-events:none;z-index:3;animation:twinkle var(--t,3s) ease-in-out infinite;animation-delay:var(--dl,0s);filter:drop-shadow(0 0 4px rgba(198,161,91,.8))}
 @keyframes twinkle{0%,100%{transform:scale(0) rotate(0);opacity:0}50%{transform:scale(1) rotate(45deg);opacity:1}}
@@ -268,13 +264,113 @@ select.input-line{appearance:none;-webkit-appearance:none;text-align-last:center
   .itin-time{min-width:78px;font-size:14px}
   .itin-desc{font-size:21px;padding-left:12px}
   .map-box{height:250px}
-  .deco{width:110px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
   .js [data-anim]{opacity:1;transform:none;filter:none}
   .orn path{stroke-dashoffset:0}.orn .dm{opacity:1}
 }
+
+/* =====================================================================
+   AJUSTES: fondos, marco floral y textos sin cortes
+   ===================================================================== */
+:root{ --stage:min(100vw, 62vh); }
+@supports (height:100dvh){ :root{ --stage:min(100vw, 62dvh); } }
+
+/* Fondo fijo enmarcado por flores */
+#bg{position:fixed;inset:0;z-index:0;background:#F1E4CF}
+#bg::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:var(--stage);transform:translateX(-50%);
+  background:url('assets/fondo.jpg') center/100% 100% no-repeat}
+
+/* La invitación se desliza por dentro del marco */
+body,body.locked{overflow:hidden;background:#F1E4CF}
+#main{position:fixed;left:0;right:0;top:7%;bottom:7%;z-index:1;width:auto;align-items:stretch;
+  overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none;
+  padding:0 calc((100% - var(--stage)) / 2 + var(--stage) * .14);
+  -webkit-mask-image:linear-gradient(transparent,#000 34px,#000 calc(100% - 34px),transparent);
+          mask-image:linear-gradient(transparent,#000 34px,#000 calc(100% - 34px),transparent)}
+#main::-webkit-scrollbar{display:none}
+#main>.sec{flex-shrink:0;overflow:visible;padding:58px 2px;background:none}
+#main>.sec::before,#main>.sec::after{display:none}
+.sec+.sec .wrap::before{content:"✦";color:var(--gold);font-size:14px;margin:-44px 0 40px}
+.js [data-anim="section"]{transform:translateY(60px) scale(.97)}
+.js [data-anim="section"].in-view{transform:none}
+
+/* Portada */
+#main>.hero{min-height:86vh;min-height:86dvh;padding:56px 0 90px}
+.hero .scroll-hint{bottom:30px}
+.hero .ring{width:calc(var(--stage) * .76);height:calc(var(--stage) * .76);margin:0;transform:translate(-50%,-50%);opacity:.5}
+.hero .lead{font-size:20px}
+
+/* Código de vestimenta y pie como tarjetas dentro del marco */
+#main>.sec.dark{padding:44px 14px;margin:30px 0;border-radius:6px;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 0%,#5C6D57,transparent 60%),linear-gradient(180deg,var(--sage-deep),var(--sage-dark));
+  box-shadow:0 16px 34px rgba(47,58,45,.28)}
+.dark .wrap::before{display:none}
+#main>.footer{padding:58px 2px 80px}
+
+/* Nombres y títulos completos (la cursiva necesita aire alrededor) */
+.shimmer{display:inline-block;max-width:100%;padding:.12em .2em .18em;line-height:1.3;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone}
+.env-title.shimmer{white-space:nowrap;font-size:min(19vw,13vh,104px);line-height:1.3;margin:0}
+.hero .h-script.shimmer{white-space:nowrap;font-size:calc(var(--stage) * .165);margin:0;padding:.12em .2em .18em}
+.footer .h-script.shimmer{white-space:nowrap;font-size:calc(var(--stage) * .15)}
+.tbd-title.shimmer{white-space:nowrap;font-size:36px}
+.h-title,.name-big,.tag,.fam-label,.date-big,.count-title,.dress-title{max-width:100%;overflow-wrap:normal;word-break:keep-all;text-wrap:balance}
+.h-title{font-size:clamp(28px,8.5vw,40px)}
+.name-big{font-size:clamp(25px,7.5vw,32px)}
+.tag{font-size:12px;letter-spacing:3px;line-height:1.7}
+.fam-label{letter-spacing:3px;line-height:1.8}
+.date-big{font-size:clamp(30px,8.5vw,44px)}
+.dress-title{font-size:clamp(28px,8vw,42px);letter-spacing:6px;padding-left:6px}
+.foot-small{letter-spacing:3px;line-height:1.8}
+
+/* Componentes en el ancho del marco */
+.count{gap:6px}
+.count-num{font-size:clamp(22px,6.5vw,34px)}
+.count-lbl{letter-spacing:1px}
+.cal{padding:18px 8px 14px}
+.cal-grid{gap:3px}
+.btn{padding:15px 20px;letter-spacing:2px;max-width:100%}
+.lead{font-size:21px}
+.avoid{gap:12px}
+.av-item{width:72px}
+.gift-card,.tbd{padding-left:16px;padding-right:16px}
+.ticket{padding-left:16px;padding-right:16px}
+.itin-time{min-width:76px}
+
+/* Selector de idioma */
+.lang-env{position:relative;top:auto;right:auto;margin-top:30px;flex-shrink:0}
+.lang-fixed{opacity:0;visibility:hidden;transition:opacity .6s ease}
+body.content-active .lang-fixed{opacity:1;visibility:visible}
+.music-btn{bottom:18px;right:14px;width:46px;height:46px}
+
+/* Sobre: fondo verde con flores y textos de alto contraste */
+#envelope-screen{justify-content:flex-start;overflow-x:hidden;overflow-y:auto;padding:24px 16px;
+  background:#E4E7DC url('assets/entrada.jpg') center/cover no-repeat}
+#envelope-screen::before,#envelope-screen::after{display:none}
+#envelope-screen>.env-text{margin:auto 0 26px;flex-shrink:0;max-width:100%;width:100%}
+#envelope-screen>.envelope-wrapper{flex-shrink:0}
+#envelope-screen>.hint{margin:22px 0 auto;flex-shrink:0;color:#253022;font-weight:600;text-shadow:0 0 8px #fff,0 0 4px #fff;animation-name:hintPulse}
+@keyframes hintPulse{0%,100%{opacity:.75}50%{opacity:1}}
+.env-tag{color:#253022;font-weight:700;letter-spacing:6px;text-shadow:0 0 10px #fff,0 0 4px #fff}
+.env-title.shimmer{background-image:linear-gradient(100deg,#5E4517,#8C6A24 30%,#6B4F1B 55%,#94722C 78%,#5E4517);
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.95)) drop-shadow(0 0 10px rgba(255,255,255,.85))}
+/* Pantallas anchas: se muestra la imagen completa al centro */
+@media (min-aspect-ratio:3/4){ #envelope-screen{background-size:auto 100%} }
+@media (max-height:640px){
+  .env-title.shimmer{font-size:min(17vw,62px)}
+  #envelope-screen>.env-text{margin-bottom:14px}
+  .lang-env{margin-top:18px}
+  #envelope-screen>.hint{margin-top:14px}
+}
+/* Dorado más profundo para que se lea sobre el beige */
+#main .shimmer:not(.dark *){background-image:linear-gradient(100deg,#6B4F1B,#A9853C 28%,#86661F 46%,#6B4F1B 64%,#A9853C 82%,#6B4F1B)}
+#main .tag,#main .fam-label{color:#7A5D22}
+#main .dark .tag{color:var(--gold-light)}
+#main .lead,#main .count-title,#main .loc .addr{color:#4F564B}
+#main .dark .lead{color:#E3E8DD}
+@media (prefers-reduced-motion:reduce){ .js [data-anim="section"]{transform:none} }
 </style>
 </head>
 <body class="locked">
@@ -283,34 +379,15 @@ select.input-line{appearance:none;-webkit-appearance:none;text-align-last:center
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="star" viewBox="0 0 24 24"><path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10Z"/></symbol>
-    <symbol id="flower" viewBox="-30 -30 60 60">
-      <g fill="#EBCBC8" stroke="#D9A3A0" stroke-width=".6">
-        <ellipse rx="8" ry="14" cy="-12"/>
-        <ellipse rx="8" ry="14" cy="-12" transform="rotate(72)"/>
-        <ellipse rx="8" ry="14" cy="-12" transform="rotate(144)"/>
-        <ellipse rx="8" ry="14" cy="-12" transform="rotate(216)"/>
-        <ellipse rx="8" ry="14" cy="-12" transform="rotate(288)"/>
-      </g>
-      <circle r="5.5" fill="#C6A15B"/><circle r="2.2" fill="#EBD9A6"/>
-    </symbol>
-    <symbol id="branch" viewBox="-10 -10 140 280">
-      <path d="M60 255 C58 200 66 140 56 20" stroke="#7C8D6E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-      <path d="M60 210 C85 205 105 185 108 160 C82 165 64 185 60 210Z" fill="#8C9C7D"/>
-      <path d="M59 170 C35 165 16 145 12 120 C40 125 57 145 59 170Z" fill="#A3B294"/>
-      <path d="M60 130 C82 124 98 106 100 84 C78 90 63 108 60 130Z" fill="#7C8D6E"/>
-      <path d="M58 95 C38 90 24 74 22 54 C44 58 56 74 58 95Z" fill="#A3B294"/>
-      <path d="M57 60 C72 55 84 42 85 26 C69 31 59 44 57 60Z" fill="#8C9C7D"/>
-      <path d="M56 24 C46 14 48 4 56 0 C64 6 64 16 56 24Z" fill="#7C8D6E"/>
-      <use href="#flower" x="86" y="136" width="36" height="36"/>
-      <use href="#flower" x="-8" y="96" width="30" height="30"/>
-    </symbol>
   </defs>
 </svg>
 
+<div id="bg" aria-hidden="true"></div>
+
 <canvas id="fx" aria-hidden="true"></canvas>
 
-<!-- Language switch (visible en sobre y cuerpo) -->
-<div class="lang-switch" role="group" aria-label="Language / Idioma">
+<!-- Language switch de la invitación (aparece al abrir el sobre) -->
+<div class="lang-switch lang-fixed" role="group" aria-label="Language / Idioma">
   <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>
   <button type="button" data-lang="es" class="active">ES</button>
   <button type="button" data-lang="en">EN</button>
@@ -328,8 +405,6 @@ select.input-line{appearance:none;-webkit-appearance:none;text-align-last:center
   <svg class="tw" style="top:22%;right:14%;--s:12px;--t:2.6s;--dl:.8s" viewBox="0 0 24 24"><use href="#star"/></svg>
   <svg class="tw" style="bottom:20%;left:18%;--s:14px;--t:3.6s;--dl:1.4s" viewBox="0 0 24 24"><use href="#star"/></svg>
   <svg class="tw" style="bottom:14%;right:20%;--s:20px;--t:3s;--dl:.3s" viewBox="0 0 24 24"><use href="#star"/></svg>
-  <svg class="deco" style="top:-30px;left:-30px;--r:140deg" viewBox="-10 -10 140 280"><use href="#branch"/></svg>
-  <svg class="deco" style="bottom:-40px;right:-30px;--r:-40deg" viewBox="-10 -10 140 280"><use href="#branch"/></svg>
 
   <div class="env-text">
     <div class="env-tag" data-i18n="env_tag">Mis XV Años</div>
@@ -350,6 +425,11 @@ select.input-line{appearance:none;-webkit-appearance:none;text-align-last:center
     <div class="env-flap"></div>
     <div class="seal">L</div>
   </div>
+  <div class="lang-switch lang-env" role="group" aria-label="Language / Idioma">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>
+    <button type="button" data-lang="es" class="active">ES</button>
+    <button type="button" data-lang="en">EN</button>
+  </div>
   <div class="hint" data-i18n="env_hint">Tocar para abrir</div>
 </div>
 
@@ -359,8 +439,6 @@ select.input-line{appearance:none;-webkit-appearance:none;text-align-last:center
   <!-- HERO -->
   <section class="sec hero">
     <div class="ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="98" stroke-dasharray="1 5"/><circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="86" stroke-dasharray="14 6"/></svg></div>
-    <svg class="deco" style="top:30px;left:-34px;--r:150deg" viewBox="-10 -10 140 280"><use href="#branch"/></svg>
-    <svg class="deco" style="bottom:50px;right:-34px;--r:-35deg" viewBox="-10 -10 140 280"><use href="#branch"/></svg>
     <svg class="tw" style="top:22%;left:14%;--s:18px;--t:3s" viewBox="0 0 24 24"><use href="#star"/></svg>
     <svg class="tw" style="top:30%;right:12%;--s:14px;--t:2.4s;--dl:.7s" viewBox="0 0 24 24"><use href="#star"/></svg>
     <svg class="tw" style="bottom:30%;left:10%;--s:12px;--t:3.4s;--dl:1.2s" viewBox="0 0 24 24"><use href="#star"/></svg>
@@ -377,8 +455,7 @@ select.input-line{appearance:none;-webkit-appearance:none;text-align-last:center
 
   <!-- FECHA + CUENTA ATRÁS + CALENDARIO -->
   <section class="sec">
-    <svg class="deco" style="bottom:20px;left:-40px;--r:35deg" viewBox="-10 -10 140 280"><use href="#branch"/></svg>
-    <div class="wrap">
+    <div class="wrap" data-anim="section">
       <div class="tag" data-anim="up" data-i18n="date_pre" style="line-height:1.8">Será un honor contar con tu presencia</div>
       <div class="date-big" id="date-big" data-anim="zoom" style="--d:150"></div>
       <div class="date-year shimmer" id="date-year" data-anim="up" style="--d:250"></div>
@@ -402,12 +479,11 @@ select.input-line{appearance:none;-webkit-appearance:none;text-align-last:center
 
   <!-- FAMILIA -->
   <section class="sec blush">
-    <svg class="deco" style="top:20px;right:-40px;--r:-140deg" viewBox="-10 -10 140 280"><use href="#branch"/></svg>
-    <div class="wrap">
+    <div class="wrap" data-anim="section">
       <div class="tag" data-anim="up" data-i18n="fam_tag">Con el amor de mi familia</div>
       <svg class="orn" data-anim="zoom" viewBox="0 0 200 20"><path d="M0 10H84"/><path d="M116 10H200"/><path class="dm" d="M100 3l7 7-7 7-7-7z"/></svg>
       <div class="fam-block" data-anim="left">
-        <div class="fam-label" data-i18n="parents">Mis Padres</div>
+        <div class="fam-label" data-i18n="parents">Con la bendición de mi madre</div>
         <div class="name-big">Lernin Santos</div>
       </div>
       <div style="height:42px"></div>
@@ -422,9 +498,7 @@ select.input-line{appearance:none;-webkit-appearance:none;text-align-last:center
 
   <!-- UBICACIONES -->
   <section class="sec">
-    <svg class="deco" style="top:40px;left:-44px;--r:130deg" viewBox="-10 -10 140 280"><use href="#branch"/></svg>
-    <svg class="deco" style="bottom:30px;right:-40px;--r:-40deg" viewBox="-10 -10 140 280"><use href="#branch"/></svg>
-    <div class="wrap">
+    <div class="wrap" data-anim="section">
       <!-- Ceremonia -->
       <div class="loc" id="loc-ceremony">
         <div class="tag" data-anim="up" data-i18n="ceremony">Ceremonia Religiosa</div>
@@ -461,8 +535,7 @@ select.input-line{appearance:none;-webkit-appearance:none;text-align-last:center
 
   <!-- ITINERARIO -->
   <section class="sec sage">
-    <svg class="deco" style="bottom:10px;left:-40px;--r:40deg" viewBox="-10 -10 140 280"><use href="#branch"/></svg>
-    <div class="wrap">
+    <div class="wrap" data-anim="section">
       <div class="tag" data-anim="up" data-i18n="itin_tag">Itinerario</div>
       <div class="h-title" data-anim="up" style="--d:100" data-i18n="itin_title">Nuestro Día</div>
       <div class="itin" id="itin"></div>
@@ -478,7 +551,7 @@ select.input-line{appearance:none;-webkit-appearance:none;text-align-last:center
     <svg class="tw" style="top:12%;left:16%;--s:14px;--t:3s" viewBox="0 0 24 24"><use href="#star"/></svg>
     <svg class="tw" style="top:20%;right:12%;--s:18px;--t:2.6s;--dl:.6s" viewBox="0 0 24 24"><use href="#star"/></svg>
     <svg class="tw" style="bottom:14%;left:12%;--s:16px;--t:3.4s;--dl:1s" viewBox="0 0 24 24"><use href="#star"/></svg>
-    <div class="wrap">
+    <div class="wrap" data-anim="section">
       <div class="tag" style="color:var(--gold-light)" data-anim="up" data-i18n="dress_tag">Código de Vestimenta</div>
       <div class="dress-title" data-anim="blur" style="--d:120" data-i18n="dress_title">FORMAL</div>
       <svg class="orn" data-anim="zoom" viewBox="0 0 200 20"><path d="M0 10H84"/><path d="M116 10H200"/><path class="dm" d="M100 3l7 7-7 7-7-7z"/></svg>
@@ -494,8 +567,7 @@ select.input-line{appearance:none;-webkit-appearance:none;text-align-last:center
 
   <!-- MESA DE REGALOS -->
   <section class="sec">
-    <svg class="deco" style="top:30px;right:-40px;--r:-135deg" viewBox="-10 -10 140 280"><use href="#branch"/></svg>
-    <div class="wrap">
+    <div class="wrap" data-anim="section">
       <div class="tag" data-anim="up" data-i18n="gifts_tag">Mesa de Regalos</div>
       <p class="lead" data-anim="up" style="--d:100" data-i18n="gifts_text"></p>
 
@@ -516,8 +588,7 @@ select.input-line{appearance:none;-webkit-appearance:none;text-align-last:center
 
   <!-- PLAYLIST -->
   <section class="sec blush">
-    <svg class="deco" style="bottom:20px;left:-40px;--r:35deg" viewBox="-10 -10 140 280"><use href="#branch"/></svg>
-    <div class="wrap">
+    <div class="wrap" data-anim="section">
       <div class="tag" data-anim="up" data-i18n="music_tag">Música</div>
       <div class="h-title" data-anim="up" style="--d:100" data-i18n="music_title">Nuestra Playlist</div>
       <p class="lead" data-anim="up" style="--d:200" data-i18n="music_text"></p>
@@ -530,8 +601,7 @@ select.input-line{appearance:none;-webkit-appearance:none;text-align-last:center
 
   <!-- GALERÍA EN VIVO -->
   <section class="sec">
-    <svg class="deco" style="top:20px;right:-40px;--r:-140deg" viewBox="-10 -10 140 280"><use href="#branch"/></svg>
-    <div class="wrap">
+    <div class="wrap" data-anim="section">
       <div class="tag" data-anim="up" data-i18n="gal_tag">Momentos</div>
       <div class="h-title" data-anim="up" style="--d:100" data-i18n="gal_title">Galería en Vivo</div>
       <p class="lead" data-anim="up" style="--d:200" data-i18n="gal_text"></p>
@@ -542,9 +612,7 @@ select.input-line{appearance:none;-webkit-appearance:none;text-align-last:center
 
   <!-- RSVP + DESEOS -->
   <section class="sec sage" id="rsvp">
-    <svg class="deco" style="top:30px;left:-44px;--r:140deg" viewBox="-10 -10 140 280"><use href="#branch"/></svg>
-    <svg class="deco" style="bottom:30px;right:-44px;--r:-40deg" viewBox="-10 -10 140 280"><use href="#branch"/></svg>
-    <div class="wrap">
+    <div class="wrap" data-anim="section">
 
       <!-- Boleto (solo si la URL trae ?p=) -->
       <div id="pases" class="sub-block hidden" style="margin-bottom:60px">
@@ -592,7 +660,7 @@ select.input-line{appearance:none;-webkit-appearance:none;text-align-last:center
   <section class="sec footer">
     <svg class="tw" style="top:18%;left:22%;--s:16px;--t:3s" viewBox="0 0 24 24"><use href="#star"/></svg>
     <svg class="tw" style="top:30%;right:20%;--s:12px;--t:2.4s;--dl:.8s" viewBox="0 0 24 24"><use href="#star"/></svg>
-    <div class="wrap">
+    <div class="wrap" data-anim="section">
       <div class="h-script shimmer" data-anim="blur" data-i18n="thanks">Gracias</div>
       <svg class="orn" data-anim="zoom" viewBox="0 0 200 20"><path d="M0 10H84"/><path d="M116 10H200"/><path class="dm" d="M100 3l7 7-7 7-7-7z"/></svg>
       <div class="foot-small" data-anim="up">XV · Leysamar · 26.06.2027</div>
@@ -638,7 +706,7 @@ const I18N = {
   date_pre:'Será un honor contar con tu presencia el',
   count_title:'Falta poco para celebrar', c_days:'Días', c_hours:'Horas', c_min:'Min', c_sec:'Seg', count_done:'¡Hoy es el gran día!',
   add_cal:'Agendar Evento',
-  fam_tag:'Con el amor de mi familia', parents:'Mis Padres', godparents:'Mis Padrinos',
+  fam_tag:'Con el amor de mi familia', parents:'Con la bendición de mi madre', godparents:'Mis Padrinos',
   ceremony:'Ceremonia Religiosa', reception:'Recepción', view_map:'Ver Ubicación',
   tbd_title:'Próximamente', tbd_ceremony:'Muy pronto compartiremos los detalles de la ceremonia.', tbd_reception:'Muy pronto compartiremos los detalles de la recepción.',
   itin_tag:'Itinerario', itin_title:'Nuestro Día', itin_tbd:'Muy pronto compartiremos el programa completo de la celebración.', itin_thanks:'¡Gracias por ser parte de mis XV!',
@@ -674,7 +742,7 @@ const I18N = {
   date_pre:'It will be an honor to have you with us on',
   count_title:'The countdown has begun', c_days:'Days', c_hours:'Hours', c_min:'Min', c_sec:'Sec', count_done:'Today is the big day!',
   add_cal:'Add to Calendar',
-  fam_tag:'With the love of my family', parents:'My Parents', godparents:'My Godparents',
+  fam_tag:'With the love of my family', parents:'With the blessing of my mother', godparents:'My Godparents',
   ceremony:'Religious Ceremony', reception:'Reception', view_map:'View Location',
   tbd_title:'Coming Soon', tbd_ceremony:'We will share the ceremony details very soon.', tbd_reception:'We will share the reception details very soon.',
   itin_tag:'Schedule', itin_title:'Our Day', itin_tbd:'We will share the full program of the celebration very soon.', itin_thanks:'Thank you for being part of my quinceañera!',
@@ -724,6 +792,19 @@ const pParam = params.get('p') || params.get('pases');
 const nParam = (params.get('n') || '').trim();
 if (pParam && !isNaN(pParam) && parseInt(pParam) > 0) pasesAsignados = parseInt(pParam);
 
+/* Ajusta los nombres en letra cursiva para que nunca salgan cortados */
+function fitNames(){
+  $$('.env-title, .hero .h-script, .footer .h-script, .name-big, .tbd-title').forEach(el => {
+    el.style.fontSize = '';
+    const box = el.parentElement.clientWidth;
+    if (!box) return;
+    let size = parseFloat(getComputedStyle(el).fontSize);
+    while (el.scrollWidth > box && size > 20) el.style.fontSize = (--size) + 'px';
+  });
+}
+addEventListener('resize', fitNames);
+if (document.fonts) document.fonts.ready.then(fitNames);
+
 /* =====================================================================
    IDIOMA
    ===================================================================== */
@@ -735,7 +816,7 @@ function applyLang(l){
   $$('[data-i18n]').forEach(el => { const v = I18N[lang][el.dataset.i18n]; if (typeof v === 'string') el.innerHTML = v; });
   $$('[data-i18n-ph]').forEach(el => { el.placeholder = I18N[lang][el.dataset.i18nPh] || ''; });
   $$('.lang-switch button').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
-  renderDate(); renderCalendar(); renderCountdown(true); renderGuests(); renderItinerary(); setCalLink(); setWaLink();
+  renderDate(); renderCalendar(); renderCountdown(true); renderGuests(); renderItinerary(); setCalLink(); setWaLink(); fitNames();
 }
 $$('.lang-switch button').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
 
@@ -913,7 +994,8 @@ function openEnvelope(){
     screen.classList.add('fade-out');
     document.body.classList.remove('locked');
     document.body.classList.add('content-active');
-    window.scrollTo(0,0);
+    $('#main').scrollTop = 0;
+    fitNames();
     bgMusic.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
   }, 1300);
 }
@@ -925,7 +1007,7 @@ $('#env').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === 
    ===================================================================== */
 const io = new IntersectionObserver(entries => {
   entries.forEach(en => { if (en.isIntersecting){ en.target.classList.add('in-view'); io.unobserve(en.target); } });
-}, { threshold: .14, rootMargin: '0px 0px -4% 0px' });
+}, { threshold: .08 });
 $$('[data-anim]').forEach(el => io.observe(el));
 $$('.orn').forEach(el => io.observe(el));   // ornamentos con trazo animado
 
